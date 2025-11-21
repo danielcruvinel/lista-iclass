@@ -1,0 +1,413 @@
+<!DOCTYPE ahtml>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Produtos - iClass Celulares</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* ==================================== */
+        /* CSS (ESTILO PRETO & DOURADO)       */
+        /* ==================================== */
+
+        /* Paleta de Cores & Fontes */
+        :root {
+            --color-primary: #FFD700; /* Dourado (Gold) */
+            --color-secondary: #1a1a1a; /* Preto Suave */
+            --color-background: #000000; /* Preto Total */
+            --color-text-light: #ffffff; /* Branco */
+            --color-text-dark: #cccccc; /* Cinza claro */
+            --color-border: #444444; /* Borda sutil */
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Roboto', sans-serif;
+        }
+
+        /* Base */
+        body {
+            font-family: var(--font-body);
+            background-color: var(--color-background);
+            color: var(--color-text-light);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            width: 95%;
+            max-width: 1200px;
+            padding: 20px;
+        }
+
+        /* Header */
+        .header-luxury {
+            width: 100%;
+            background-color: var(--color-secondary);
+            color: var(--color-text-light);
+            text-align: center;
+            padding: 20px 0;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+            border-bottom: 2px solid var(--color-primary);
+            margin-bottom: 30px;
+        }
+
+        .header-luxury h1 {
+            font-family: var(--font-heading);
+            color: var(--color-primary);
+            margin: 0;
+            font-size: 3em;
+            letter-spacing: 4px;
+        }
+
+        .header-luxury h2 {
+            font-family: var(--font-body);
+            font-size: 1em;
+            margin: 5px 0 0;
+            color: var(--color-text-dark);
+        }
+        
+        /* Barra de Busca */
+        .search-bar {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        #searchInput {
+            width: 80%;
+            max-width: 500px;
+            padding: 12px;
+            border: 1px solid var(--color-primary);
+            background-color: var(--color-secondary);
+            color: var(--color-text-light);
+            font-family: var(--font-body);
+            font-size: 1em;
+            border-radius: 5px;
+            box-shadow: 0 0 5px var(--color-primary);
+        }
+        #searchInput:focus {
+            outline: none;
+            box-shadow: 0 0 8px var(--color-primary);
+        }
+
+        /* Tabela */
+        #productList {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: var(--color-secondary);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.15);
+            margin-bottom: 30px;
+        }
+
+        #productList th, #productList td {
+            padding: 12px;
+            text-align: left;
+            border: 1px solid var(--color-border);
+            transition: background-color 0.3s;
+        }
+
+        #productList th {
+            background-color: var(--color-primary);
+            color: var(--color-secondary);
+            font-family: var(--font-heading);
+            cursor: pointer;
+            font-size: 1em;
+            text-transform: uppercase;
+        }
+
+        #productList tbody tr:hover {
+            background-color: #2c2c2c;
+        }
+
+        /* Linha de Categoria (Separador Visual) */
+        tr.category-header td {
+            background-color: #333333;
+            color: var(--color-primary);
+            font-size: 1.1em;
+            font-weight: bold;
+            letter-spacing: 1px;
+            border-top: 2px solid var(--color-primary);
+            border-bottom: 1px solid var(--color-primary);
+            cursor: default;
+        }
+        
+        /* Footer Info (Observações) */
+        .footer-info {
+            background-color: var(--color-secondary);
+            padding: 25px;
+            border: 1px solid var(--color-primary);
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
+        }
+
+        .footer-info h3 {
+            font-family: var(--font-heading);
+            color: var(--color-text-light);
+            border-bottom: 2px solid var(--color-border);
+            padding-bottom: 10px;
+        }
+
+        .footer-info ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-info ul li {
+            margin-bottom: 10px;
+            padding-left: 15px;
+            position: relative;
+            color: var(--color-text-dark);
+        }
+
+        .footer-info ul li::before {
+            content: '★';
+            color: var(--color-primary);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        .gold-highlight {
+            color: var(--color-primary);
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header-luxury">
+        <h1>iClass Celulares</h1>
+        <h2>LISTA COMPLETA E ATUALIZADA DE ACESSÓRIOS</h2>
+    </header>
+
+    <div class="container">
+        
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Buscar produto, marca ou preço..." onkeyup="filterTable()">
+        </div>
+
+        <table id="productList">
+            <thead>
+                <tr>
+                    <th style="width: 25%;">Categoria</th>
+                    <th style="width: 35%;">Item | Modelo/Marca</th>
+                    <th style="width: 15%;" onclick="sortData(2)">Preço (R$)</th>
+                    <th style="width: 25%;">Desconto Máximo</th>
+                </tr>
+            </thead>
+            <tbody id="productTableBody">
+                </tbody>
+        </table>
+
+        <div class="footer-info">
+            <h3><span class="gold-highlight">Observações Gerais de Venda</span></h3>
+            <div id="generalObs">
+                </div>
+        </div>
+
+    </div>
+
+    <script>
+        /* ==================================== */
+        /* JAVASCRIPT (LÓGICA E DADOS)        */
+        /* ==================================== */
+
+        const productsData = [
+            // --- CARREGADORES (SEM CABO)
+            { category: "CARREGADORES (SEM CABO)", item: "Carregador de Parede", model: "Quantum 33W", price: 150.00, discount: "Máx. de 20%" },
+            { category: "CARREGADORES (SEM CABO)", item: "Carregador de Parede", model: "H-Charge 45W", price: 150.00, discount: "Máx. de 20%" },
+            
+            // --- CARREGADORES E CABOS PREMIUM
+            { category: "CARREGADORES E CABOS PREMIUM", item: "Carregador de Parede (Com Cabo)", model: "Quantum 33W (Kit Completo)", price: 200.00, discount: "Máx. de 20%" },
+            { category: "CARREGADORES E CABOS PREMIUM", item: "Carregador de Parede (Com Cabo)", model: "H-Charge 45W (Kit Completo)", price: 200.00, discount: "Máx. de 20%" },
+            { category: "CARREGADORES E CABOS PREMIUM", item: "Carregador de Parede (Alta Potência)", model: "85W (Genérico/A GOLD)", price: 250.00, discount: "Máx. de 20%" },
+            { category: "CARREGADORES E CABOS PREMIUM", item: "Carregador de Parede (Alta Potência)", model: "87W (Genérico)", price: 250.00, discount: "Máx. de 20%" },
+            { category: "CARREGADORES E CABOS PREMIUM", item: "Carregador de Parede (Alta Potência)", model: "Motorola 125W DUO", price: 170.00, discount: "Máx. de 20%" },
+            { category: "CARREGADORES E CABOS PREMIUM", item: "Carregador Apple", model: "Apple (20W)", price: 200.00, discount: "Máx. de 10%" },
+            
+            // --- KITS A GOLD ATUALIZADOS
+            { category: "CARREGADORES E CABOS PREMIUM", item: "Kit Carregador Rápido A GOLD", model: "Cabo: Tipo-C", price: 70.00, discount: "Máx. de 20%" },
+            { category: "CARREGADORES E CABOS PREMIUM", item: "Kit Carregador Rápido A GOLD", model: "Cabo: Lightning (Apple)", price: 70.00, discount: "Máx. de 20%" },
+            { category: "CARREGADORES E CABOS PREMIUM", item: "Kit Carregador Rápido A GOLD", model: "Cabo: V8 Antigo (Micro-USB)", price: 70.00, discount: "Máx. de 20%" },
+            
+            // --- CABOS E OUTROS CARREGADORES
+            { category: "CARREGADORES E CABOS PREMIUM", item: "Cabos Turbo/Metálicos", model: "IT-BLUE / Tempestade Metálica (29W, 2.0M)", price: 129.00, discount: "Máx. de 20%" },
+            { category: "CARREGADORES E CABOS PREMIUM", item: "Cabos Standard (Não Apple)", model: "M-Black", price: 50.00, discount: "Máx. de 20%" },
+            { category: "CARREGADORES E CABOS PREMIUM", item: "Cabos Standard (Não Apple)", model: "H-CHARGE Swift Pro", price: 50.00, discount: "Máx. de 20%" },
+            { category: "CARREGADORES E CABOS PREMIUM", item: "Cabos Apple", model: "M-Black (Cor/Modelo Específico)", price: 119.00, discount: "Máx. de 10%" },
+            { category: "CARREGADORES E CABOS PREMIUM", item: "Cabos Apple", model: "Twilight (Cor/Modelo Específico)", price: 119.00, discount: "Máx. de 10%" },
+            { category: "CARREGADORES E CABOS PREMIUM", item: "Cabos Apple", model: "Midnight (Cor/Modelo Específico)", price: 119.00, discount: "Máx. de 10%" },
+            { category: "CARREGADORES E CABOS PREMIUM", item: "Carregador Veicular", model: "HREBOS (Kit Carregador Veicular) e outros modelos", price: 85.00, discount: "Máx. de 20%" },
+            { category: "CARREGADORES E CABOS PREMIUM", item: "Carregador Portátil Universal para Notebook", model: "120W", price: 150.00, discount: "Máx. de 20%" },
+            { category: "CARREGADORES E CABOS PREMIUM", item: "Cabo de Rede", model: "CABO CAT7", price: 50.00, discount: "Máx. de 20%" },
+            { category: "CARREGADORES E CABOS PREMIUM", item: "Cabo HDMI", model: "Versão 2.0", price: 60.00, discount: "Máx. de 20%" },
+            { category: "CARREGADORES E CABOS PREMIUM", item: "Cabo HDMI", model: "3 metros", price: 80.00, discount: "Máx. de 20%" },
+            
+            // --- CASES PREMIUM
+            { category: "CASES PREMIUM", item: "Capas Premium de Couro", model: "Diversas Marcas (com logo Apple visível)", price: 150.00, discount: "Máx. de 20%" },
+            
+            // --- CASES
+            { category: "CASES", item: "Capas de Silicone Coloridas", model: "Diversas Marcas (Silicone Case)", price: 60.00, discount: "Máx. de 20%" },
+            { category: "CASES", item: "Capas de Proteção Transparente (Básicas)", model: "Space Collection, OhGood, outras", price: 60.00, discount: "Máx. de 10%" },
+            { category: "CASES", item: "Capas de Proteção Transparente c/ Indução", model: "Fashion Case, Creative Light sand (c/ anel MagSafe/Indução)", price: 90.00, discount: "Máx. de 20%" },
+            { category: "CASES", item: "Capas de Proteção Transparente (Detalhada/iPhone 17)", model: "Modelos para iPhone 17 Pro Max, 17 Pro", price: 130.00, discount: "Máx. de 10%" },
+            { category: "CASES", item: "Capas de Proteção Transparente (Demais Modelos)", model: "Demais Cases Transparentes com detalhes (exclui iPhone 17 e c/ Indução)", price: 100.00, discount: "Máx. de 10%" },
+            { category: "CASES", item: "Case transparente (GMODELO)", model: "GMODELO Do S25 Ultra", price: 100.00, discount: "Máx. de 20%" },
+            
+            // --- PELÍCULAS
+            { category: "PELÍCULAS", item: "Película Fosca c/ Privacidade", model: "", price: 50.00, discount: "Máx. de 20%" },
+            { category: "PELÍCULAS", item: "Película Fosca", model: "", price: 50.00, discount: "Máx. de 20%" },
+            { category: "PELÍCULAS", item: "Película Vidro Privacidade", model: "", price: 50.00, discount: "Máx. de 20%" },
+            { category: "PELÍCULAS", item: "Película de Vidro Simples", model: "", price: 30.00, discount: "Máx. de 20%" },
+
+            // --- ACESSÓRIOS
+            { category: "ACESSÓRIOS", item: "Filtro de Linha", model: "ONEX (2800W)", price: 200.00, discount: "Máx. de 20%" },
+            { category: "ACESSÓRIOS", item: "Power Bank (Bateria Portátil)", model: "Oberon (10000 SAÍDA)", price: 160.00, discount: "Máx. de R$ 10,00" },
+            { category: "ACESSÓRIOS", item: "Power Bank (Bateria Portátil)", model: "Oberon (5000 SAÍDA)", price: 120.00, discount: "Máx. de R$ 10,00" },
+            { category: "ACESSÓRIOS", item: "Power Bank com Indução", model: "Wireless Power Bank", price: 300.00, discount: "Máx. de R$ 10,00" },
+            { category: "ACESSÓRIOS", item: "Carregadores por Indução", model: "HMaston (20W MAX), Magnético (MagSafe Style)", price: 200.00, discount: "Máx. de 20%" },
+            { category: "ACESSÓRIOS", item: "AirPods Pro", model: "Apple (2ª Geração e 1ª Geração)", price: 300.00, discount: "Máx. de 10%" },
+            { category: "ACESSÓRIOS", item: "AirTag", model: "Dispositivo Rastreador Apple", price: 250.00, discount: "Máx. de 10%" },
+            { category: "ACESSÓRIOS", item: "Stylus Pen", model: "Caneta Touch", price: 180.00, discount: "Máx. de 20%" },
+            { category: "ACESSÓRIOS", item: "Fones de Ouvido Standard", model: "H'MASTON, com fio", price: 60.00, discount: "Máx. de 20%" },
+            { category: "ACESSÓRIOS", item: "Fones de Ouvido Gamer", model: "", price: 180.00, discount: "Máx. de 20%" },
+            { category: "ACESSÓRIOS", item: "Adaptador Lightning para Áudio 3.5mm", model: "", price: 60.00, discount: "Máx. de 20%" },
+            { category: "ACESSÓRIOS", item: "Armazenamento", model: "Cartão de Memória SanDisk 64 GB", price: 100.00, discount: "Máx. de 20%" },
+            { category: "ACESSÓRIOS", item: "Pen Drive 32 GB", model: "SanDisk Cruzer Blade", price: 50.00, discount: "Máx. de 20%" },
+            { category: "ACESSÓRIOS", item: "Mouse Óptico", model: "LEY-26", price: 80.00, discount: "Máx. de 20%" },
+            { category: "ACESSÓRIOS", item: "Mouse Sem Fio", model: "MS03", price: 80.00, discount: "Máx. de 20%" },
+            { category: "ACESSÓRIOS", item: "Mouse Gamer", model: "X7", price: 80.00, discount: "Máx. de 20%" },
+            { category: "ACESSÓRIOS", item: "Suporte Veicular Universal", model: "", price: 90.00, discount: "Máx. de 20%" },
+        ];
+
+        const generalObservations = [
+            { type: 'DESCONTOS', text: 'Produtos Apple (AirPods, AirTag, Carregadores e Cabos Apple): Desconto máximo de 10%.' },
+            { type: 'DESCONTOS', text: 'Power Banks: Desconto máximo de R$ 10,00.' },
+            { type: 'DESCONTOS', text: 'Demais Produtos (Incluindo Películas): Desconto máximo de 10% a 20%.' },
+            { type: 'PAGAMENTO', text: 'Parcelamento: Máximo em até 3x sem juros.' },
+            { type: 'PAGAMENTO', text: 'Parcelamento Longo: Para parcelamentos acima de 3x, será aplicada uma taxa de 6% a 7% (acrescida ao valor total).' },
+        ];
+
+        let sortDirection = 'asc';
+
+        function formatPrice(price) {
+            if (price === null) return 'N/A';
+            return `R$ ${price.toFixed(2).replace('.', ',')}`;
+        }
+
+        function renderTable(data) {
+            const tbody = document.getElementById('productTableBody');
+            tbody.innerHTML = '';
+            
+            let currentCategory = null;
+
+            data.forEach(product => {
+                // Renderiza o cabeçalho da categoria (Apenas visual, sem colapsar)
+                if (product.category !== currentCategory) {
+                    currentCategory = product.category;
+                    const catRow = tbody.insertRow();
+                    catRow.className = 'category-header';
+                    const catCell = catRow.insertCell();
+                    catCell.colSpan = 4;
+                    catCell.innerHTML = `${currentCategory}`;
+                }
+
+                const row = tbody.insertRow();
+                row.className = `product-row`; 
+                
+                // Colunas de Produto
+                row.insertCell().textContent = product.category;
+                row.insertCell().innerHTML = `<strong>${product.item}</strong> | ${product.model}`;
+                row.insertCell().textContent = formatPrice(product.price);
+                row.insertCell().textContent = product.discount; // Desconto Máximo (simples)
+            });
+        }
+
+        function renderObservations() {
+            const obsDiv = document.getElementById('generalObs');
+            let html = '';
+            
+            const groupedObs = generalObservations.reduce((acc, obs) => {
+                if (!acc[obs.type]) acc[obs.type] = [];
+                acc[obs.type].push(obs.text);
+                return acc;
+            }, {});
+
+            for (const type in groupedObs) {
+                html += `<h4><span class="gold-highlight">${type}</span></h4><ul>`;
+                groupedObs[type].forEach(text => {
+                    html += `<li>${text}</li>`;
+                });
+                html += `</ul>`;
+            }
+            
+            obsDiv.innerHTML = html;
+        }
+
+        function sortData(columnIndex) {
+            if (columnIndex !== 2) return;
+
+            sortDirection = sortDirection === 'asc' ? 'desc' : 'asc';
+
+            productsData.sort((a, b) => {
+                const priceA = a.price === null ? (sortDirection === 'asc' ? Infinity : -Infinity) : a.price;
+                const priceB = b.price === null ? (sortDirection === 'asc' ? Infinity : -Infinity) : b.price;
+                
+                if (sortDirection === 'asc') {
+                    return priceA - priceB;
+                } else {
+                    return priceB - priceA;
+                }
+            });
+
+            renderTable(productsData);
+        }
+        
+        function filterTable() {
+            const input = document.getElementById('searchInput');
+            const filter = input.value.toUpperCase();
+            const tbody = document.getElementById('productTableBody');
+            const rows = tbody.getElementsByTagName('tr');
+
+            for (let i = 0; i < rows.length; i++) {
+                const row = rows[i];
+                const isCategoryHeader = row.classList.contains('category-header');
+                
+                let rowContent = row.textContent || row.innerText;
+                const matchesFilter = rowContent.toUpperCase().indexOf(filter) > -1;
+
+                if (!isCategoryHeader) {
+                    row.style.display = matchesFilter ? "" : "none";
+                }
+            }
+            
+            // Lógica para esconder/mostrar cabeçalhos de categoria vazias após o filtro
+            for (let i = 0; i < rows.length; i++) {
+                const row = rows[i];
+                if (row.classList.contains('category-header')) {
+                    let hasVisibleProducts = false;
+                    for (let j = i + 1; j < rows.length; j++) {
+                        const nextRow = rows[j];
+                        if (nextRow.classList.contains('category-header')) {
+                            break;
+                        }
+                        if (nextRow.style.display !== 'none') {
+                            hasVisibleProducts = true;
+                            break;
+                        }
+                    }
+
+                    if (!hasVisibleProducts && row.textContent.toUpperCase().indexOf(filter) === -1 && filter.length > 0) {
+                        row.style.display = 'none';
+                    } else {
+                        row.style.display = '';
+                    }
+                }
+            }
+        }
+
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', () => {
+            renderTable(productsData);
+            renderObservations();
+        });
+    </script>
+</body>
+</html>
